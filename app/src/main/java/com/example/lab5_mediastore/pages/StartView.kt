@@ -38,8 +38,8 @@ fun StartView(
         imageUri = null
     }
 
-    val photoPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia()
+    val getContent = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
     ) {
         if (it != null) {
             Log.d("PhotoPicker", "Selected URI: $it")
@@ -66,10 +66,7 @@ fun StartView(
         ) {
             Button(
                 onClick = {
-                    photoPicker.launch(
-                    PickVisualMediaRequest(ActivityResultContracts
-                        .PickVisualMedia.ImageOnly)
-                    )
+                    getContent.launch("image/*")
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xffff9115)

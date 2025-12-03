@@ -64,7 +64,11 @@ fun SettingsView(
             enabled = true,
             singleLine = true
         )
-        var TAG_GPS_LATITUDE by remember { mutableStateOf(repo.getTAG_GPS_LATITUDE()) }
+        var TAG_GPS_LATITUDE by remember {
+            mutableStateOf(
+                if (repo.getTAG_GPS_LATITUDE() != "no information") repo.getTAG_GPS_LATITUDE() else ""
+            )
+        }
         OutlinedTextField(
             value = TAG_GPS_LATITUDE,
             onValueChange = { TAG_GPS_LATITUDE = it },
@@ -78,7 +82,11 @@ fun SettingsView(
             enabled = true,
             singleLine = true
         )
-        var TAG_GPS_LONGITUDE by remember { mutableStateOf(repo.getTAG_GPS_LONGITUDE()) }
+        var TAG_GPS_LONGITUDE by remember {
+            mutableStateOf(
+                if (repo.getTAG_GPS_LONGITUDE() != "no information") repo.getTAG_GPS_LONGITUDE() else ""
+            )
+        }
         OutlinedTextField(
             value = TAG_GPS_LONGITUDE,
             onValueChange = { TAG_GPS_LONGITUDE = it },
